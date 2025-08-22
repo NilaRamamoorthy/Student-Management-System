@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ student.name }}</title>
+</head>
+<body>
+    <h1>{{ student.name }}</h1>
+    <p>Email: {{ student.email }}</p>
+    <p>Age: {{ student.age }}</p>
+    <p>Gender: {{ student.get_gender_display }}</p>
+
+    <h2>Enrollments</h2>
+    <ul>
+        {% for e in enrollments %}
+            <li>{{ e.course_name }} - {{ e.status }}</li>
+        {% empty %}
+            <li>No enrollments yet.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'add_enrollment' student.id %}">Add Enrollment</a><br>
+    <a href="{% url 'student_list' %}">Back to List</a>
+</body>
+</html>
